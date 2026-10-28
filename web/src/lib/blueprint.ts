@@ -220,7 +220,52 @@ function mansion(): Blueprint {
   return { id: "mansion", name: "Grand Mansion", width: 20, depth: 14, height: 17, blocks: b };
 }
 
-export const PRESETS: Blueprint[] = [cottage(), tower(), farmhouse(), mansion()];
+/** Brick cottage: gabled spruce-stair roof with overhangs, chimney, stone step and a cosy interior. */
+function brickCottage(): Blueprint {
+  const b: Record<string, string> = {};
+  const X0 = 1, X1 = 9, Z0 = 1, Z1 = 7;
+  box(b, X0, 0, Z0, X1, 0, Z1, "cobblestone");
+  box(b, X0, 1, Z0, X1, 3, Z1, "bricks", true);
+  for (const [x, z] of [[X0, Z0], [X1, Z0], [X0, Z1], [X1, Z1]]) box(b, x, 0, z, x, 3, z, "oak_log");
+
+  // Door with a stone brick step in front of it.
+  b[key(5, 1, Z0)] = "oak_door";
+  delete b[key(5, 2, Z0)];
+  b[key(5, 0, 0)] = withProps("stone_brick_stairs", { facing: "south", half: "bottom" });
+  for (const [x, z] of [[3, Z0], [7, Z0], [X0, 4], [X1, 4], [3, Z1], [7, Z1]]) b[key(x, 2, z)] = "glass";
+
+  // Gabled roof: spruce stairs stepping up from both long sides, one-block overhang all round.
+  for (let i = 0; i <= 3; i++) {
+    const y = 4 + i;
+    for (let x = X0 - 1; x <= X1 + 1; x++) {
+      b[key(x, y, Z0 - 1 + i)] = withProps("spruce_stairs", { facing: "south", half: "bottom" });
+      b[key(x, y, Z1 + 1 - i)] = withProps("spruce_stairs", { facing: "north", half: "bottom" });
+    }
+    // Brick gable ends fill the triangle under the roof.
+    for (const x of [X0, X1]) for (let z = Z0 + i; z <= Z1 - i; z++) b[key(x, y, z)] = "bricks";
+  }
+  for (let x = X0 - 1; x <= X1 + 1; x++) b[key(x, 8, 4)] = withProps("spruce_slab", { type: "bottom" });
+  b[key(X0, 6, 4)] = "glass";
+  b[key(X1, 6, 4)] = "glass";
+
+  // Chimney rising through the back slope.
+  for (let y = 4; y <= 9; y++) b[key(7, y, 6)] = "bricks";
+
+  // Interior: hearth corner, bed, reading nook, lighting.
+  b[key(7, 1, 6)] = "cobblestone";
+  b[key(8, 1, 6)] = "crafting_table";
+  box(b, 2, 1, 5, 2, 1, 6, "white_wool");
+  b[key(3, 1, 6)] = "bookshelf";
+  b[key(4, 1, 6)] = "bookshelf";
+  b[key(8, 1, 2)] = withProps("oak_slab", { type: "top" });
+  b[key(5, 3, 6)] = "lantern";
+  b[key(2, 2, 2)] = "torch";
+  b[key(8, 2, 5)] = "torch";
+
+  return { id: "brick_cottage", name: "Brick Cottage", width: 11, depth: 9, height: 10, blocks: b };
+}
+
+export const PRESETS: Blueprint[] = [cottage(), tower(), farmhouse(), mansion(), brickCottage()];
 
 export const emptyBlueprint = (): Blueprint => ({
   id: `bp_${Date.now()}`,
