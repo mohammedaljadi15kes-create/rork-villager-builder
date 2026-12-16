@@ -2,6 +2,8 @@
 
 A web app for designing house blueprints that Minecraft villagers can build, and exporting them as an addon or mod. It was created with Rork.
 
+**Live app:** <https://villager-builder.rork.app>
+
 ## What it does
 
 - **Design blueprints:** paint blocks onto a grid, layer by layer, and keep several blueprints in a library.
