@@ -1,6 +1,6 @@
 # Villager Builder
 
-A web app for designing house blueprints that Minecraft villagers can build, and exporting them as an addon or mod. It was created with [Rork](https://rork.com/p/p5w8oyv1tq6ozvg2ixlzu).
+A web app for designing house blueprints that Minecraft villagers can build, and exporting them as an addon or mod. It was created with Rork.
 
 ## What it does
 
